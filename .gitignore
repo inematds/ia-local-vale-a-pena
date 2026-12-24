@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+handoffs/
+planob-*/
+.incompleta-*/
+.env
+*.codex.log
+logs/
+guia/assets/*.png

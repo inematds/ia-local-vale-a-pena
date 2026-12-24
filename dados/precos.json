@@ -1,0 +1,20 @@
+{
+  "conferido_em": "2026-12-24",
+  "unidade": "US$ por milhão de tokens; máquinas em US$ nos Estados Unidos",
+  "modelos": {
+    "opus":     {"nome": "Claude Opus 5.6", "entrada": 4.0, "cache": 0.2, "saida": 20.0, "nota": 65, "aberto": false, "fonte": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "sonnet":   {"nome": "Claude Sonnet 5.6", "entrada": 2.0, "cache": 0.1, "saida": 10.0, "nota": 59, "aberto": false, "fonte": "https://platform.claude.com/docs/en/about-claude/pricing"},
+    "deepseek": {"nome": "DeepSeek V4.1 Flash 1214", "entrada": 0.15, "cache": 0.003, "saida": 0.6, "nota": 40, "aberto": true, "obs": "fora do pico; no pico é o dobro", "fonte": "https://api-docs.deepseek.com/quick_start/pricing"},
+    "glimmer":  {"nome": "Muse Glimmer 1.5", "entrada": 0.3, "cache": 0.039, "saida": 1.2, "nota": 31, "aberto": true, "obs": "mediana de quem hospeda", "fonte": "https://artificialanalysis.ai/models/muse-glimmer-1-5"}
+  },
+  "fonte_notas": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  "maquinas": {
+    "spark":   {"nome": "1 DGX Spark 128 GB", "preco": 6950, "watts": 240, "modelo": "glimmer", "le": null, "escreve": 12, "obs": "velocidade: relatos de usuários com a versão 1.0 do modelo"},
+    "rtx5090": {"nome": "1 RTX 5090 (só a placa)", "preco": 6900, "watts": 575, "modelo": "glimmer", "le": null, "escreve": 250, "obs": "velocidade: medida pela Meta, pergunta curta"},
+    "cluster": {"nome": "4 DGX Spark ligados", "preco": 27800, "watts": 960, "modelo": "deepseek", "le": 2143, "escreve": 185, "obs": "velocidade: medição da comunidade, 6 pedidos ao mesmo tempo; sem o preço dos cabos"}
+  },
+  "perfis": {
+    "sozinho": {"entrada": 15, "saida": 5, "maquina": "spark"},
+    "equipe":  {"entrada": 375, "saida": 125, "maquina": "cluster"}
+  }
+}
