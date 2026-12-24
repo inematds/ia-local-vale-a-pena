@@ -42,7 +42,7 @@ Este kit serve para você decidir se vale comprar uma máquina para IA, antes de
 | Pela internet | quanto o seu uso custa por mês em quatro modelos |
 | Comprando | em quanto tempo a máquina empata, contra o Opus e contra o mesmo modelo pela internet |
 | Dá conta? | quantas horas por mês a máquina precisa trabalhar |
-| Misturando | quanto fica se a parte fácil for para o modelo barato |
+| Misturando | quanto fica se a parte fácil for para o modelo aberto mais barato pela internet |
 
 **E o que vem junto:**
 
@@ -50,7 +50,7 @@ Este kit serve para você decidir se vale comprar uma máquina para IA, antes de
 - **[Tabela de preços e notas](dados/precos.json)**: quatro modelos e três máquinas, com a fonte e a data dos modelos.
 - **Dois exemplos prontos**: `--perfil sozinho` e `--perfil equipe`.
 - **[Playbook](PLAYBOOK.md)**: o passo a passo para montar tudo do zero e atualizar os números.
-- **[19 testes](testes/)**: conferem se o programa e a calculadora dão a mesma resposta.
+- **[20 testes](testes/)**: conferem se o programa e a calculadora dão a mesma resposta.
 
 ---
 

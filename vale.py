@@ -47,6 +47,11 @@ def misto(caro, barato, facil):
     return caro * (1 - facil) + barato * facil
 
 
+def mais_barato(custos, modelos):
+    """O modelo aberto que custa menos pela internet neste uso: é ele que entra na mistura."""
+    return min((k for k in modelos if modelos[k]["aberto"]), key=custos.get)
+
+
 def veredito(h, m_caro, m_aberto, vida):
     if h is not None and h > HORAS_MES:
         return "nao_da_conta"
@@ -128,8 +133,9 @@ def main(argv=None):
     print(f"   Trabalho no mês: {num(h)} de {HORAS_MES} horas" + ("" if q["le"] else " (só a escrita; leitura não publicada)") + f" · luz US$ {num(l, 2)}")
     print(f"   Empata com o Claude Opus 5.6 em: {tempo(mc)}")
     print(f"   Empata com o {aberto['nome']} pela internet em: {tempo(ma)}")
-    print(f"\n3) Misturando: {num(a.facil * 100)}% no {aberto['nome']} pela internet, o resto no Opus 5.6")
-    mx = misto(c["opus"], c[q["modelo"]], a.facil)
+    b = mais_barato(c, M)
+    print(f"\n3) Misturando: {num(a.facil * 100)}% no {M[b]['nome']} pela internet, o resto no Opus 5.6")
+    mx = misto(c["opus"], c[b], a.facil)
     print(f"   US$ {num(mx, 2)} por mês, {num((1 - mx / c['opus']) * 100)}% a menos que tudo no Opus")
     print(f"\n→ {FRASES[veredito(h, mc, ma, a.anos * 12)]}")
     print(f"\nNota: Artificial Analysis Intelligence Index, esforço máximo. {aberto.get('obs', '').capitalize()}. {q['obs'].capitalize()}.")

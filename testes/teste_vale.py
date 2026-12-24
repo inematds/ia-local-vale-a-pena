@@ -46,6 +46,13 @@ class Conta(unittest.TestCase):
         self.assertAlmostEqual(vale.misto(100, 0, 0.8), 20)
 
 
+class Barato(unittest.TestCase):
+    def test_mistura_usa_o_aberto_mais_barato(self):
+        c = {k: vale.custo(15, 5, 0, m) for k, m in M.items()}
+        self.assertEqual(vale.mais_barato(c, M), "deepseek")
+        self.assertIn("US$ 36,20", roda()[1])
+
+
 class Veredito(unittest.TestCase):
     def test_quatro_respostas(self):
         self.assertEqual(vale.veredito(800, 1, 1, 36), "nao_da_conta")
@@ -105,7 +112,7 @@ class Pagina(unittest.TestCase):
         casos = [(e, s, c, q) for e, s in ((1, 1), (15, 5), (375, 125), (3000, 1000)) for c in (0, .5, .9) for q in Q]
         prog = f"""const D={json.dumps(D)};{js};console.log(JSON.stringify({json.dumps(casos)}.map(([e,s,c,i])=>{{
           const q=D.maquinas[i],o=custo(e,s,c,D.modelos.opus),a=custo(e,s,c,D.modelos[q.modelo]),h=horas(e,s,c,q.le,q.escreve),l=luz(h,q.watts,.17),
-          mc=meses(q.preco,o,l),ma=meses(q.preco,a,l);return[o,a,h,l,mc,ma,misto(o,a,.8),veredito(h,mc,ma,36)]}})))"""
+          mc=meses(q.preco,o,l),ma=meses(q.preco,a,l),k=Object.fromEntries(Object.entries(D.modelos).map(([n,m])=>[n,custo(e,s,c,m)]));return[mais_barato(k,D.modelos),o,a,h,l,mc,ma,misto(o,a,.8),veredito(h,mc,ma,36)]}})))"""
         try:
             r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=30)
         except FileNotFoundError:
@@ -117,7 +124,8 @@ class Pagina(unittest.TestCase):
             h = vale.horas(e, s, c, q["le"], q["escreve"])
             l = vale.luz(h, q["watts"], .17)
             mc, ma = vale.meses(q["preco"], o, l), vale.meses(q["preco"], a, l)
-            for x, y in zip([o, a, h, l, mc, ma, vale.misto(o, a, .8)], js_):
+            self.assertEqual(vale.mais_barato({k: vale.custo(e, s, c, m) for k, m in M.items()}, M), js_[0])
+            for x, y in zip([o, a, h, l, mc, ma, vale.misto(o, a, .8)], js_[1:]):
                 self.assertEqual(x is None, y is None)
                 if x is not None:
                     self.assertAlmostEqual(x, y, places=6)
