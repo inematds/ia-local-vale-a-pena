@@ -11,10 +11,13 @@
   "maquinas": {
     "spark":   {"nome": "1 DGX Spark 128 GB", "preco": 6950, "watts": 240, "modelo": "glimmer", "le": null, "escreve": 12, "obs": "velocidade: relatos de usuários com a versão 1.0 do modelo"},
     "rtx5090": {"nome": "1 RTX 5090 (só a placa)", "preco": 6900, "watts": 575, "modelo": "glimmer", "le": null, "escreve": 250, "obs": "velocidade: medida pela Meta, pergunta curta"},
+    "mac36":   {"nome": "1 Mac Studio 36 GB", "preco": 2499, "watts": 200, "modelo": "glimmer", "le": null, "escreve": 23.8, "obs": "velocidade: medição da comunidade, modelo compactado; consumo máximo da Apple", "fonte": "https://llmcheck.net/models/muse-glimmer-15-30b-on-m5-max/"},
+    "mac512":  {"nome": "1 Mac Studio 512 GB", "preco": 22299, "watts": 385, "modelo": "deepseek", "le": null, "escreve": 92, "obs": "velocidade: medição da comunidade, 2 pedidos ao mesmo tempo; com mais pedidos, a máquina não acelera; consumo máximo da Apple", "fonte": "https://forum.level1techs.com/t/mac-studio-m5-ultra-512-gb-local-ai-benchmark-native-mtp-35-to-79-64k-caching-4-client-serving-powermetrics-telemetry/261515"},
     "cluster": {"nome": "4 DGX Spark ligados", "preco": 27800, "watts": 960, "modelo": "deepseek", "le": 2143, "escreve": 185, "obs": "velocidade: medição da comunidade, 6 pedidos ao mesmo tempo; sem o preço dos cabos"}
   },
+  "aluguel": {"maquina": "rtx5090", "nome": "RTX 5090", "onde": "Runpod", "preco_hora": 1.39, "conferido_em": "2026-12-25", "obs": "o preço varia por empresa; a hora parada também é cobrada", "fonte": "https://www.runpod.io/pricing"},
   "perfis": {
-    "sozinho": {"entrada": 15, "saida": 5, "maquina": "spark"},
-    "equipe":  {"entrada": 375, "saida": 125, "maquina": "cluster"}
+    "sozinho": {"entrada": 15, "saida": 5, "maquina": "spark", "ligada": 60},
+    "equipe":  {"entrada": 375, "saida": 125, "maquina": "cluster", "ligada": 730}
   }
 }

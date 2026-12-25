@@ -57,8 +57,8 @@ ninguno de los dos                           → no compres
 **Pedido:**
 
 ```
-Escribe vale.py solo con la biblioteca estándar, con las funciones custo, horas, luz, meses, misto y veredito separadas del comando.
-Acepta --perfil, --entrada, --saida, --cache, --maquina, --preco, --watts, --kwh, --facil y --anos. Rechaza números negativos.
+Escribe vale.py solo con la biblioteca estándar, con las funciones custo, horas, luz, meses, misto, aluguel y veredito separadas del comando.
+Acepta --perfil, --entrada, --saida, --cache, --maquina, --preco, --watts, --kwh, --facil, --aluguel, --ligada y --anos. Rechaza números negativos.
 ```
 
 ## 4. La página
@@ -71,7 +71,7 @@ Copia las funciones al JavaScript, entre `/*CONTA*/` y `/*FIM*/`, y deja los dat
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-Casos que no pueden faltar: la cuenta anual del equipo da US$ 48.000; si la luz cuesta más que la cuenta, nunca se recupera la inversión; aparece cada una de las cuatro respuestas; la página y el programa dan el mismo resultado en 36 combinaciones.
+Casos que no pueden faltar: la cuenta anual del equipo da US$ 48.000; si la luz cuesta más que la cuenta, nunca se recupera la inversión; aparece cada una de las cuatro respuestas; la página y el programa dan el mismo resultado en 60 combinaciones.
 
 ## 6. Precio nuevo
 

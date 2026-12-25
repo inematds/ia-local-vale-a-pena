@@ -57,8 +57,8 @@ neither one                                  → don't buy
 **Prompt:**
 
 ```
-Write vale.py using only the standard library, with the functions custo, horas, luz, meses, misto, and veredito kept separate from the command.
-Accept --perfil, --entrada, --saida, --cache, --maquina, --preco, --watts, --kwh, --facil, and --anos. Reject negative numbers.
+Write vale.py using only the standard library, with the functions custo, horas, luz, meses, misto, aluguel, and veredito kept separate from the command.
+Accept --perfil, --entrada, --saida, --cache, --maquina, --preco, --watts, --kwh, --facil, --aluguel, --ligada, and --anos. Reject negative numbers.
 ```
 
 ## 4. The page
@@ -71,7 +71,7 @@ Copy the functions into the JavaScript, between `/*CONTA*/` and `/*FIM*/`, and k
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-Cases you can't skip: the team's annual bill comes to $48,000; electricity higher than the bill never breaks even; each of the four answers shows up; the page and the program give the same result across 36 combinations.
+Cases you can't skip: the team's annual bill comes to $48,000; electricity higher than the bill never breaks even; each of the four answers shows up; the page and the program give the same result across 60 combinations.
 
 ## 6. New prices
 

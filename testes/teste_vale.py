@@ -46,6 +46,36 @@ class Conta(unittest.TestCase):
         self.assertAlmostEqual(vale.misto(100, 0, 0.8), 20)
 
 
+class Aluguel(unittest.TestCase):
+    def test_paga_a_hora_parada(self):
+        self.assertAlmostEqual(vale.aluguel(5.6, 60, 1.39), 83.4)
+
+    def test_nunca_menos_que_o_trabalho(self):
+        self.assertAlmostEqual(vale.aluguel(100, 60, 2), 200)
+        self.assertEqual(vale.aluguel(None, 0, 2), 0)
+
+    def test_no_comando(self):
+        s = roda()[1]
+        self.assertIn("US$ 83,40 por mês, com 60 horas cobradas", s)
+        self.assertIn("empata com esse aluguel", s)
+        s = roda("--perfil", "equipe", "--aluguel", "2")[1]
+        self.assertIn("US$ 1.460,00 por mês", s)
+        self.assertNotIn("empata com esse aluguel", s)      # outro modelo: não compara
+        self.assertIn("mais de uma placa", roda("--ligada", "800")[1])
+
+
+class Mac(unittest.TestCase):
+    def test_mac_de_entrada_empata_em_16_meses_com_o_opus(self):
+        s = roda("--maquina", "mac36")[1]
+        self.assertIn("Opus 5.6 em: 15,8 meses", s)
+        self.assertIn("trocar o modelo", s)
+
+    def test_mac_512_roda_o_deepseek(self):
+        s = roda("--perfil", "equipe", "--maquina", "mac512")[1]
+        self.assertIn("rodando DeepSeek V4.1 Flash 1214", s)
+        self.assertIn("377 de 730 horas (só a escrita", s)
+
+
 class Barato(unittest.TestCase):
     def test_mistura_usa_o_aberto_mais_barato(self):
         c = {k: vale.custo(15, 5, 0, m) for k, m in M.items()}
@@ -106,13 +136,16 @@ class Pagina(unittest.TestCase):
         for i in ("en", "es"):
             self.assertEqual(set(t[i]), set(t["pt"]))
             self.assertEqual(set(t[i]["f"]), set(t["pt"]["f"]))
+        self.assertEqual(t["pt"]["m"], [q["nome"] for q in Q.values()])      # a lista da página segue a ordem dos dados
+        for i in t:
+            self.assertEqual([re.findall(r"\d+", x) for x in t[i]["m"]], [re.findall(r"\d+", q["nome"]) for q in Q.values()])
 
     def test_mesma_conta_que_o_programa(self):
         js = re.search(r"/\*CONTA\*/(.*?)/\*FIM\*/", self.HTML, re.S).group(1)
         casos = [(e, s, c, q) for e, s in ((1, 1), (15, 5), (375, 125), (3000, 1000)) for c in (0, .5, .9) for q in Q]
         prog = f"""const D={json.dumps(D)};{js};console.log(JSON.stringify({json.dumps(casos)}.map(([e,s,c,i])=>{{
           const q=D.maquinas[i],o=custo(e,s,c,D.modelos.opus),a=custo(e,s,c,D.modelos[q.modelo]),h=horas(e,s,c,q.le,q.escreve),l=luz(h,q.watts,.17),
-          mc=meses(q.preco,o,l),ma=meses(q.preco,a,l),k=Object.fromEntries(Object.entries(D.modelos).map(([n,m])=>[n,custo(e,s,c,m)]));return[mais_barato(k,D.modelos),o,a,h,l,mc,ma,misto(o,a,.8),veredito(h,mc,ma,36)]}})))"""
+          mc=meses(q.preco,o,l),ma=meses(q.preco,a,l),k=Object.fromEntries(Object.entries(D.modelos).map(([n,m])=>[n,custo(e,s,c,m)]));return[mais_barato(k,D.modelos),o,a,h,l,mc,ma,misto(o,a,.8),aluguel(h,60,1.39),veredito(h,mc,ma,36)]}})))"""
         try:
             r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=30)
         except FileNotFoundError:
@@ -125,7 +158,7 @@ class Pagina(unittest.TestCase):
             l = vale.luz(h, q["watts"], .17)
             mc, ma = vale.meses(q["preco"], o, l), vale.meses(q["preco"], a, l)
             self.assertEqual(vale.mais_barato({k: vale.custo(e, s, c, m) for k, m in M.items()}, M), js_[0])
-            for x, y in zip([o, a, h, l, mc, ma, vale.misto(o, a, .8)], js_[1:]):
+            for x, y in zip([o, a, h, l, mc, ma, vale.misto(o, a, .8), vale.aluguel(h, 60, 1.39)], js_[1:]):
                 self.assertEqual(x is None, y is None)
                 if x is not None:
                     self.assertAlmostEqual(x, y, places=6)

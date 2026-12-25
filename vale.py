@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IA local vale a pena? Compara comprar a máquina, usar o modelo aberto pela internet e misturar os dois com o Claude.
+"""IA local vale a pena? Compara comprar a máquina, usar o modelo aberto pela internet, misturar com o Claude e alugar por hora.
 
 Só biblioteca padrão. Não usa a internet, não baixa modelo e não chama IA.
 """
@@ -47,6 +47,11 @@ def misto(caro, barato, facil):
     return caro * (1 - facil) + barato * facil
 
 
+def aluguel(h, ligada, preco_hora):
+    """US$ por mês da placa alugada: paga a hora ligada, trabalhando ou parada. Nunca menos que as horas do trabalho."""
+    return max(h or 0, ligada) * preco_hora
+
+
 def mais_barato(custos, modelos):
     """O modelo aberto que custa menos pela internet neste uso: é ele que entra na mistura."""
     return min((k for k in modelos if modelos[k]["aberto"]), key=custos.get)
@@ -68,6 +73,10 @@ FRASES = {
     "troque_o_modelo": "A economia vem de trocar o modelo, não de comprar a máquina: o mesmo modelo pela internet custa bem menos.",
     "nao_compre": "Para economizar, não compre. Ela só se justifica por outro motivo, como sigilo ou uso sem internet.",
 }
+
+
+def frase(t):
+    return t[:1].upper() + t[1:]
 
 
 def tempo(m):
@@ -106,6 +115,8 @@ def main(argv=None):
     ap.add_argument("--watts", type=positivo)
     ap.add_argument("--kwh", type=positivo, default=0.17, help="US$ por kWh (padrão 0,17)")
     ap.add_argument("--facil", type=porcento, default=0.8, metavar="%", help="parte do trabalho que vai para o modelo barato (padrão 80)")
+    ap.add_argument("--aluguel", type=positivo, metavar="US$", help="preço da placa alugada por hora (padrão: o do kit)")
+    ap.add_argument("--ligada", type=positivo, metavar="HORAS", help="horas por mês com a placa alugada ligada (padrão: o do exemplo)")
     ap.add_argument("--anos", type=positivo, default=3, help="em quantos anos a máquina precisa se pagar (padrão 3)")
     a = ap.parse_args(argv)
     if a.perfil is None and (a.entrada is None) != (a.saida is None):
@@ -137,9 +148,22 @@ def main(argv=None):
     print(f"\n3) Misturando: {num(a.facil * 100)}% no {M[b]['nome']} pela internet, o resto no Opus 5.6")
     mx = misto(c["opus"], c[b], a.facil)
     print(f"   US$ {num(mx, 2)} por mês, {num((1 - mx / c['opus']) * 100)}% a menos que tudo no Opus")
+    G = d["aluguel"]
+    g, gm = d["maquinas"][G["maquina"]], M[d["maquinas"][G["maquina"]]["modelo"]]
+    hg = horas(E, S, a.cache, g["le"], g["escreve"])
+    lig = pf["ligada"] if a.ligada is None else a.ligada
+    ph = G["preco_hora"] if a.aluguel is None else a.aluguel
+    ca = aluguel(hg, lig, ph)
+    print(f"\n4) Alugando por hora: {G['nome']} a US$ {num(ph, 2)}, rodando {gm['nome']}")
+    print(f"   US$ {num(ca, 2)} por mês, com {num(max(hg, lig))} horas cobradas; o trabalho pede {num(hg, 1)}" + ("" if g["le"] else " (só a escrita)"))
+    if max(hg, lig) > HORAS_MES:
+        print(f"   Passa das {HORAS_MES} horas do mês: seria mais de uma placa")
+    if q["modelo"] == g["modelo"]:
+        print(f"   A máquina do item 2 empata com esse aluguel em: {tempo(meses(q['preco'], ca, l))}")
     print(f"\n→ {FRASES[veredito(h, mc, ma, a.anos * 12)]}")
-    print(f"\nNota: Artificial Analysis Intelligence Index, esforço máximo. {aberto.get('obs', '').capitalize()}. {q['obs'].capitalize()}.")
-    print(f"Preços lidos em {'/'.join(reversed(d['conferido_em'].split('-')))}; eles mudam. Fontes em dados/precos.json.")
+    print(f"\nNota: Artificial Analysis Intelligence Index, esforço máximo. {frase(aberto.get('obs', ''))}. {frase(q['obs'])}.")
+    dia = lambda x: "/".join(reversed(x.split("-")))
+    print(f"Preços lidos em {dia(d['conferido_em'])}, os do Mac Studio e do aluguel em {dia(G['conferido_em'])}; eles mudam. Fontes em dados/precos.json.")
     return 0
 
 
