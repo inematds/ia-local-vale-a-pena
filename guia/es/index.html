@@ -293,8 +293,8 @@
 .jeitos-l>*,.jeito-l>*{min-width:0}@media(max-width:430px){.c1,.c2,.c3{padding:12px 4px}.c1 p,.c3 p{padding:9px 10px;font-size:.92rem}.c2 p{grid-template-columns:78px 1fr 76px;font-size:.88rem}}
 .questao .q-img{max-width:620px;margin:18px 0}
 /* comparação modelo × máquina (25/12/2026) */
-.niveis td small{display:block;opacity:.75;white-space:nowrap}.niveis .topo{background:rgba(250,204,21,.10)}
-@media(max-width:640px){#modelos-maquinas{overflow:visible;background:none}#modelos-maquinas::before{display:none}#modelos-maquinas .tabela{min-width:0}#modelos-maquinas thead{display:none}#modelos-maquinas tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}#modelos-maquinas tr:first-child{border-top:none}#modelos-maquinas tbody th{display:block;padding:0 0 6px;border:none;font:800 1.05rem Sora,sans-serif}#modelos-maquinas td{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:4px 0;border:none}#modelos-maquinas td::before{content:attr(data-c);opacity:.7}#modelos-maquinas td small{display:inline}#modelos-maquinas td:nth-child(2){display:block}#modelos-maquinas td:nth-child(2)::before{display:inline-block;width:114px}}
+.niveis td small{display:block;opacity:.75;white-space:nowrap}.niveis tbody th{white-space:normal;min-width:150px}.niveis th small{display:block;font:500 .8rem Inter,sans-serif;opacity:.75;white-space:normal;max-width:200px}.niveis .topo{background:rgba(250,204,21,.10)}
+@media(max-width:640px){.tabela-wrap.niveis{overflow:visible;background:none}.tabela-wrap.niveis::before{display:none}.tabela-wrap.niveis .tabela{min-width:0}.tabela-wrap.niveis thead{display:none}.tabela-wrap.niveis tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}.tabela-wrap.niveis tr:first-child{border-top:none}.tabela-wrap.niveis tbody th{display:block;white-space:normal;padding:0 0 6px;border:none;font:800 1.05rem Sora,sans-serif}.tabela-wrap.niveis td{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:4px 0;border:none}.tabela-wrap.niveis td::before{content:attr(data-c);opacity:.7}.tabela-wrap.niveis td small{display:inline}#modelos-maquinas td:nth-child(2){display:block}#modelos-maquinas td:nth-child(2)::before{display:inline-block;width:114px}}
 </style>
 </head>
 <body>
@@ -350,7 +350,7 @@
 <p class="mut">El kit no vende máquinas, no descarga modelos y no corre la IA. Hace las cuentas contigo.</p>
 <h2 style="margin-top:44px">Qué cambió en diciembre</h2>
 <p class="sub">Claude Opus 5.6 salió el 21 de diciembre al mismo precio que el anterior. Diciembre también trajo modelos abiertos nuevos, que cualquier persona puede descargar. Pero la memoria se encareció en todo el mundo: la tarjeta RTX 5090, lanzada a US$ 2.000, cuesta desde unos US$ 6.900 nueva, y el DGX Spark, una computadora de NVIDIA hecha para IA, pasó de US$ 3.999 a US$ 6.950.</p>
-<p class="analogia"><b>Como en el día a día:</b> es la duda entre comprar un auto o moverte en taxi de aplicación. Depende de cuánto manejes. Y el precio del auto se triplicó.</p>
+<p class="analogia"><b>Como en el día a día:</b> es la duda entre comprar un auto o moverte en taxi de aplicación. Depende de cuánto manejes. Y el precio del auto subió mucho.</p>
 </div>
 <div class="col">
 <h2 style="margin-top:44px">Qué modelo abierto corre en qué máquina</h2>
@@ -360,15 +360,30 @@
 <table class="tabela">
 <thead><tr><th>Modelo</th><th>Puntaje</th><th>Dónde corre</th><th>Qué necesitas comprar</th></tr></thead>
 <tbody>
-<tr class="topo"><th>Claude Opus 5.6</th><td data-c="Puntaje"><b>65</b></td><td data-c="Dónde corre">por internet; no se puede descargar</td><td data-c="Comprar">nada: pagas US$&nbsp;4 por millón de tokens (fragmentos de palabra) enviados y US$&nbsp;20 por millón de tokens recibidos, o un plan mensual</td></tr>
+<tr class="topo"><th>Claude Opus 5.6</th><td data-c="Puntaje"><b>65</b></td><td data-c="Dónde corre">por internet; no se puede descargar</td><td data-c="Comprar">nada: pagas un plan mensual de US$&nbsp;20, US$&nbsp;100 o US$&nbsp;200, o pagas por uso: US$&nbsp;4 por millón de tokens (pedazos de palabra) enviados y US$&nbsp;20 por millón recibido</td></tr>
 <tr><th>Kimi K3.1 Pro</th><td data-c="Puntaje"><b>43</b> <small>22 menos</small></td><td data-c="Dónde corre">centro de datos</td><td data-c="Comprar">varias máquinas conectadas, con cerca de 2 TB de memoria. No es una compra para la casa ni para la oficina</td></tr>
-<tr><th>DeepSeek V4.1 Flash 1214</th><td data-c="Puntaje"><b>40</b> <small>25 menos</small></td><td data-c="Dónde corre">oficina</td><td data-c="Comprar">4 DGX Spark conectados: US$&nbsp;27.800</td></tr>
-<tr><th>Muse Glimmer 1.5</th><td data-c="Puntaje"><b>31</b> <small>34 menos</small></td><td data-c="Dónde corre">en tu escritorio</td><td data-c="Comprar">1 DGX Spark, por US$&nbsp;6.950, o una tarjeta RTX 5090, por unos US$&nbsp;6.900 sin la computadora</td></tr>
+<tr><th>DeepSeek V4.1 Flash 1214 <small>1214 es la fecha de la versión: 14 de diciembre</small></th><td data-c="Puntaje"><b>40</b> <small>25 menos</small></td><td data-c="Dónde corre">oficina</td><td data-c="Comprar">1 Mac Studio de 512 GB, por US$&nbsp;22.299, o 4 DGX Spark conectados, por US$&nbsp;27.800</td></tr>
+<tr><th>Muse Glimmer 1.5</th><td data-c="Puntaje"><b>31</b> <small>34 menos</small></td><td data-c="Dónde corre">en tu escritorio</td><td data-c="Comprar">1 Mac Studio, desde US$&nbsp;2.499, 1 DGX Spark, por US$&nbsp;6.950, o una tarjeta RTX 5090, por unos US$&nbsp;6.900 sin la computadora</td></tr>
 </tbody>
 </table>
 </div>
 <div class="col">
 <p class="mut" style="margin-top:14px">También revisamos el Mistral 5 Flash, puntaje 37, y el Qwen4 35B, puntaje 24. El puntaje es un índice que resume muchas pruebas (Artificial Analysis, versión 5.1.1, consultada el 25/12/2026). Te ayuda a comparar, pero no garantiza el resultado en tu trabajo. Precios de las máquinas en Estados Unidos.</p>
+</div>
+<div class="col">
+<h2 style="margin-top:44px">Qué es cada máquina</h2>
+<p class="sub">Lo que decide es la memoria: el modelo tiene que caber entero en ella.</p>
+</div>
+<div class="tabela-wrap niveis" id="maquinas" style="margin-top:20px">
+<table class="tabela">
+<thead><tr><th>Máquina</th><th>Qué es</th><th>Memoria</th><th>Precio en EE. UU.</th><th>Qué corre</th></tr></thead>
+<tbody>
+<tr><th>DGX Spark</th><td data-c="Qué es">computadora pequeña de NVIDIA, hecha solo para IA</td><td data-c="Memoria">128 GB</td><td data-c="Precio">US$&nbsp;6.950</td><td data-c="Qué corre">Muse Glimmer 1.5. Cuatro conectados corren el DeepSeek</td></tr>
+<tr><th>Mac Studio de entrada</th><td data-c="Qué es">computadora de escritorio de Apple, que también sirve para el día a día</td><td data-c="Memoria">36 GB</td><td data-c="Precio">US$&nbsp;2.499</td><td data-c="Qué corre">Muse Glimmer 1.5, en versión comprimida</td></tr>
+<tr><th>Mac Studio M5 Ultra</th><td data-c="Qué es">la misma computadora, con el chip más potente</td><td data-c="Memoria">96 GB o 512 GB</td><td data-c="Precio">US$&nbsp;5.499 o US$&nbsp;22.299</td><td data-c="Qué corre">con 96 GB, el Muse Glimmer 1.5; con 512 GB, también el DeepSeek</td></tr>
+<tr><th>RTX 5090</th><td data-c="Qué es">tarjeta gráfica que va dentro de una PC</td><td data-c="Memoria">32 GB</td><td data-c="Precio">unos US$&nbsp;6.900, sin la PC</td><td data-c="Qué corre">Muse Glimmer 1.5, en versión comprimida</td></tr>
+</tbody>
+</table>
 </div>
 </div></section>
 
@@ -446,7 +461,7 @@
 <p class="num">Cuenta 1</p>
 <h3>Si la usas solo, ¿la máquina se paga?</h3>
 <p class="bom">Casi nunca. Por el precio de un DGX Spark, pagas casi 3 años del plan más caro de Claude.</p>
-<p>El ejemplo es de alguien que envía 15 millones de tokens y recibe 5 millones al mes. En 3,7 años la máquina ya estará vieja. Y el modelo que cabe en ella, el Muse Glimmer 1.5, tiene puntaje 31 en un índice en el que el Opus 5.6 tiene 65.</p>
+<p>El ejemplo es de alguien que envía 15 millones de tokens y recibe 5 millones al mes. En 3,7 años la máquina ya estará vieja. Y el modelo que cabe en ella, el Muse Glimmer 1.5, tiene puntaje 31 en un índice en el que el Opus 5.6 tiene 65. El Mac Studio de entrada, de US$ 2.499, alcanza el equilibrio antes, en unos 16 meses, pero con ese mismo modelo de puntaje 31.</p>
 <p class="analogia"><b>Como en el día a día:</b> comprar una van para llevar a un hijo a la escuela.</p>
 <ul class="chips"><li>el plan mensual y el pago por uso son cuentas distintas</li><li>incluye US$ 5 de luz al mes</li></ul>
 </div>
@@ -458,7 +473,7 @@
 <p class="num">Cuenta 2</p>
 <h3>¿Y para un equipo que usa mucho?</h3>
 <p class="bom">Frente al Opus, la máquina se paga en unos 7 meses. Suena genial.</p>
-<p>Cuatro máquinas juntas hacen funcionar el DeepSeek V4.1 Flash 1214, un modelo abierto mucho más fuerte, con puntaje 40. Después del empate sobran más de US$ 40 mil al año. Según la velocidad que midieron usuarios, ese volumen pide unas 236 horas de máquina al mes: alcanza si el trabajo corre también de noche.</p>
+<p>Cuatro máquinas juntas hacen funcionar el DeepSeek V4.1 Flash 1214, un modelo abierto mucho más fuerte, con puntaje 40. Después del empate sobran más de US$ 40 mil al año. Según la velocidad que midieron usuarios, ese volumen pide unas 236 horas de máquina al mes: alcanza si el trabajo corre también de noche. Un Mac Studio de 512 GB corre el mismo modelo por US$ 22.299, pero atiende menos pedidos al mismo tiempo.</p>
 <p class="analogia"><b>Como en el día a día:</b> la van empieza a valer la pena cuando llevas a toda la clase, todos los días.</p>
 <ul class="chips"><li>375 millones enviados, 125 millones recibidos</li><li>velocidad medida por terceros</li></ul>
 </div>
@@ -507,7 +522,7 @@
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Cuestiones importantes</p>
-<h2>Dos dudas que cambian la decisión</h2>
+<h2>Cuatro dudas que cambian la decisión</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>¿Entonces nunca conviene tener IA en tu propia máquina?</h3>
 <p class="sub">Conviene, y mucho. Solo que el motivo suele ser otro, y no el precio.</p>
@@ -555,6 +570,37 @@
 </div>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> el consumo del auto en la publicidad no es el de tu calle. Mide el tuyo.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Pago un plan mensual. ¿Conviene la máquina?</h3>
+<p class="sub">Mientras más barato sea tu plan, menos conviene. Mira cuánto tiempo de plan paga el precio de la máquina.</p>
+<div class="tabela-wrap niveis" id="planos" style="margin-top:20px">
+<table class="tabela">
+<thead><tr><th>Tu plan de Claude</th><th>Mac Studio de entrada (US$&nbsp;2.499)</th><th>DGX Spark (US$&nbsp;6.950)</th></tr></thead>
+<tbody>
+<tr><th>Pro, US$&nbsp;20 al mes</th><td data-c="Mac Studio">10 años</td><td data-c="DGX Spark">29 años</td></tr>
+<tr><th>Max, US$&nbsp;100 al mes</th><td data-c="Mac Studio">2 años</td><td data-c="DGX Spark">casi 6 años</td></tr>
+<tr><th>Ultra, US$&nbsp;200 al mes</th><td data-c="Mac Studio">1 año</td><td data-c="DGX Spark">casi 3 años</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="margin-top:14px">Y el cambio no es parejo: en el plan usas Claude, con puntaje 65 en el Opus 5.6. En esas máquinas corre un modelo de puntaje 31. El plan tiene límite de uso; la máquina, no. La luz queda fuera de esta cuenta.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>4</span>¿Y alquilar, en vez de comprar?</h3>
+<p class="sub">Se puede, y para probar suele ser el mejor comienzo. Hay tres formas de alquilar IA por internet.</p>
+<div class="tabela-wrap niveis" id="alugar" style="margin-top:20px">
+<table class="tabela">
+<thead><tr><th>Forma</th><th>Dónde</th><th>Ejemplo de precio</th><th>Sirve para</th></tr></thead>
+<tbody>
+<tr><th>Modelo de texto listo, pagado por uso</th><td data-c="Dónde">DeepSeek, Together</td><td data-c="Precio">el DeepSeek 1214: US$&nbsp;0,15 por millón de tokens enviados y US$&nbsp;0,60 recibidos en el sitio oficial, fuera de las horas pico; US$&nbsp;0,24 y US$&nbsp;0,96 en Together</td><td data-c="Sirve para">texto y agentes, sin ocuparte de una máquina</td></tr>
+<tr><th>Imagen, video y audio, pagados por pieza</th><td data-c="Dónde">fal, Replicate</td><td data-c="Precio">una imagen de FLUX 1.1 Pro por US$&nbsp;0,04 en Replicate; un segundo de video de H3 Max por US$&nbsp;0,08 en fal</td><td data-c="Sirve para">crear contenido de vez en cuando, sin comprar tarjeta</td></tr>
+<tr><th>La tarjeta por hora</th><td data-c="Dónde">Runpod, fal, Replicate, Vast.ai</td><td data-c="Precio">RTX 5090 por US$&nbsp;1,39 la hora en Runpod; H100, una tarjeta mucho más grande, por US$&nbsp;4,50 en fal y US$&nbsp;5,49 en Replicate</td><td data-c="Sirve para">correr el modelo que tú elijas, solo cuando lo necesites</td></tr>
+</tbody>
+</table>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> con los US$&nbsp;6.900 de la tarjeta, alquilas una igual por casi 5 mil horas. Son más de 6 años usándola 2 horas al día. Pero si la dejas encendida todo el mes, pagas cerca de US$&nbsp;1.000.</p>
+<p class="mut" style="margin-top:14px">Al alquilar, tu texto y tus archivos van al servidor de la empresa. Si el documento es confidencial, lee antes sus reglas.</p>
 </div>
 </div></section>
 
@@ -694,7 +740,7 @@
 <div class="numero"><b>7 meses × 25 años</b><span>para que cuatro DGX Spark empaten con el Opus y con el mismo DeepSeek por internet, con la luz incluida. Sin la luz, son casi 18 años en el segundo caso.</span></div>
 <div class="numero"><b>20 de 20</b><span>pruebas automáticas del kit aprobadas.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">precios de Claude</a>, <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">precios de DeepSeek</a>, <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">puntajes de Artificial Analysis</a>, <a href="https://www.yottalabs.ai/post/kimi-k3-1-pro-hardware-requirements-gpu-memory" target="_blank" rel="noopener">memoria del Kimi K3.1 Pro</a>, <a href="https://gpuwerk.com/dgx-spark/price/" target="_blank" rel="noopener">precio del DGX Spark</a>, <a href="https://shattered.io/rtx-5090-rent-vs-buy-0-69-hour-vs-6899-99-street-price-dec-19/" target="_blank" rel="noopener">precio de la RTX 5090</a> y <a href="https://www.aidenle.com/recipes/deepseek-v4-1-flash-4x-dgx-spark/" target="_blank" rel="noopener">velocidad de cuatro DGX Spark</a>. El precio de las máquinas y la velocidad vienen de sitios de terceros. No probamos las máquinas ni los modelos.</p>
+<p class="sub" style="font-size:.93rem">Fuentes: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">precios de Claude</a>, <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">precios de DeepSeek</a>, <a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">puntajes de Artificial Analysis</a>, <a href="https://www.yottalabs.ai/post/kimi-k3-1-pro-hardware-requirements-gpu-memory" target="_blank" rel="noopener">memoria del Kimi K3.1 Pro</a>, <a href="https://gpuwerk.com/dgx-spark/price/" target="_blank" rel="noopener">precio del DGX Spark</a>, <a href="https://shattered.io/rtx-5090-rent-vs-buy-0-69-hour-vs-6899-99-street-price-dec-19/" target="_blank" rel="noopener">precio de la RTX 5090</a>, <a href="https://www.aidenle.com/recipes/deepseek-v4-1-flash-4x-dgx-spark/" target="_blank" rel="noopener">velocidad de cuatro DGX Spark</a>, <a href="https://www.apple.com/shop/buy-mac/mac-studio" target="_blank" rel="noopener">precios del Mac Studio</a>, <a href="https://macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/" target="_blank" rel="noopener">Mac Studio de 512 GB</a>, <a href="https://forum.level1techs.com/t/mac-studio-m5-ultra-512-gb-local-ai-benchmark-native-mtp-35-to-79-64k-caching-4-client-serving-powermetrics-telemetry/261515" target="_blank" rel="noopener">DeepSeek corriendo en el Mac Studio</a>, <a href="https://modelfit.io/blog/muse-glimmer-1-5-30b-mac-memory-requirements/" target="_blank" rel="noopener">memoria del Muse Glimmer 1.5</a>, <a href="https://claude.com/pricing" target="_blank" rel="noopener">planes de Claude</a>, <a href="https://api-docs.deepseek.com/news/news261214/" target="_blank" rel="noopener">versión 1214 de DeepSeek</a>, <a href="https://www.together.ai/pricing" target="_blank" rel="noopener">precios de Together</a>, <a href="https://fal.ai/pricing" target="_blank" rel="noopener">precios de fal</a>, <a href="https://replicate.com/pricing" target="_blank" rel="noopener">precios de Replicate</a> y <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">precios de Runpod</a>. Puntajes revisados y precios del Mac Studio, de los planes y del alquiler consultados el 25 de diciembre. El precio de las máquinas y la velocidad vienen de sitios de terceros. No probamos las máquinas ni los modelos.</p>
 </div></section>
 
 
@@ -707,7 +753,7 @@
 <div class="faq">
 <details><summary>¿Necesito saber programar?</summary><p>No. La calculadora se abre en el navegador. En el kit, pegas la instrucción y tu IA hace el resto.</p></details>
 <details><summary>¿Cómo sé cuántos tokens uso?</summary><p>Si pagas por uso, lo ves en el panel de la empresa. En Claude Code, tu IA puede sumar el historial que queda en tu computadora. El kit <a href="https://inematds.github.io/custo-por-resultado/guia/es/" target="_blank" rel="noopener">Costo por resultado</a> hace eso.</p></details>
-<details><summary>Tengo un plan mensual. ¿Esta cuenta me sirve?</summary><p>En parte. El plan tiene precio fijo y límite de uso, y la cuenta por token no se aplica de forma directa. La comparación más simple es dividir el precio de la máquina entre tu mensualidad: US$ 6.950 son casi 35 meses del plan de US$ 200.</p></details>
+<details><summary>Tengo un plan mensual. ¿Esta cuenta me sirve?</summary><p>En parte. El plan tiene precio fijo y límite de uso, y la cuenta por token no se aplica directamente. Lo más simple es dividir el precio de la máquina entre tu mensualidad. La duda 3, más arriba, ya trae esa cuenta para los tres planes de Claude.</p></details>
 <details><summary>Ya tengo una computadora potente. ¿Y ahora?</summary><p>Genial: usa lo que tienes para la parte fácil, sin comprar nada. Guarda Opus para lo que necesita calidad.</p></details>
 <details><summary>¿Es seguro usar DeepSeek por internet?</summary><p>Tu texto va a los servidores de la empresa. Lee sus reglas y no envíes documentos confidenciales. Para ese caso, la máquina propia tiene sentido.</p></details>
 <details><summary>¿Qué precio uso en mi moneda?</summary><p>Convierte el precio de tu tienda a dólares y escríbelo en el campo de la máquina. Así el resultado vale para ti.</p></details>
