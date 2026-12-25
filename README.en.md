@@ -46,7 +46,7 @@ This kit helps you decide whether it's worth buying a machine for AI, before you
 
 **And what comes with it:**
 
-- **[Calculator in the browser](calculadora/?l=en)**: the same math, in Portuguese, English, and Spanish.
+- **[Calculator in the browser](https://inematds.github.io/ia-local-vale-a-pena/calculadora/?l=en)**: the same math, in Portuguese, English, and Spanish.
 - **[Price and score table](dados/precos.json)**: four models and three machines, with the source and date for the models.
 - **Two ready-made examples**: `--perfil sozinho` and `--perfil equipe`.
 - **[Playbook](PLAYBOOK.en.md)**: the step-by-step for building everything from scratch and updating the numbers.

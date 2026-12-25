@@ -46,7 +46,7 @@ Este kit sirve para que decidas si vale la pena comprar una máquina para IA, an
 
 **Y lo que viene junto:**
 
-- **[Calculadora en el navegador](calculadora/?l=es)**: la misma cuenta, en portugués, inglés y español.
+- **[Calculadora en el navegador](https://inematds.github.io/ia-local-vale-a-pena/calculadora/?l=es)**: la misma cuenta, en portugués, inglés y español.
 - **[Tabla de precios y puntajes](dados/precos.json)**: cuatro modelos y tres máquinas, con la fuente y la fecha de los modelos.
 - **Dos ejemplos listos**: `--perfil sozinho` y `--perfil equipe`.
 - **[Playbook](PLAYBOOK.es.md)**: el paso a paso para armar todo desde cero y actualizar los números.
